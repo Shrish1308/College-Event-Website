@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: college-event-deployment
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: college-event
+
+  template:
+    metadata:
+      labels:
+        app: college-event
+
+    spec:
+      containers:
+      - name: college-event-container
+        image: shrish1308/college-event-website:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 80
